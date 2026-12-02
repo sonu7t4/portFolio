@@ -1,585 +1,459 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Muhammad Mustafa — Full-Stack Developer portfolio showcasing React, Express, and modern web projects.">
-    <title>Muhammad Mustafa | Full-Stack Developer</title>
+    <title>Muhammad Mustafa — Full-Stack Developer</title>
+    <meta name="description" content="Muhammad Mustafa — full-stack developer building clean, responsive web apps with React, Next.js, Node.js, Express and MongoDB.">
+    <meta name="author" content="Muhammad Mustafa">
+    <meta name="theme-color" content="#0a0a0a">
 
-    <!-- Google Fonts -->
+    <!-- Social preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Muhammad Mustafa — Full-Stack Developer">
+    <meta property="og:description" content="Clean, responsive web apps with React, Next.js, Node.js, Express and MongoDB.">
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='38' fill='%2300f5a0'%3EMM%3C/text%3E%3C/svg%3E">
+
+    <!-- Set theme before first paint (avoids a flash) -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js');
+            try {
+                var saved = localStorage.getItem('theme');
+                var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+                document.documentElement.setAttribute('data-theme', saved || (prefersLight ? 'light' : 'dark'));
+            } catch (e) { /* storage blocked — keep default */ }
+        })();
+    </script>
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Urbanist:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-    <!-- FontAwesome 6 -->
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Custom CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Particle Canvas Background -->
-    <canvas id="particles-canvas"></canvas>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="bg-glow" aria-hidden="true"></div>
 
-    <!-- ========== HEADER / NAV ========== -->
-    <header id="header">
-        <nav class="navbar">
-            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+    <!-- ═════════ HEADER ═════════ -->
+    <header class="site-header" id="header">
+        <nav class="nav" aria-label="Primary">
+            <a href="#home" class="logo" aria-label="Muhammad Mustafa — home">Muhammad Mustafa</a>
+
             <ul class="nav-links" id="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#about" class="nav-link">About Me</a></li>
                 <li><a href="#skills" class="nav-link">Skills</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#contact" class="nav-link">Contact Me</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="theme-switch" id="theme-toggle" aria-label="Toggle light and dark theme">
+                    <span class="switch-knob"><i class="fas fa-moon icon-moon"></i><i class="fas fa-sun icon-sun"></i></span>
+                </button>
+                <a href="assets/Muhammad-Mustafa-CV.pdf" class="btn btn-outline nav-cta" download="Muhammad-Mustafa-CV.pdf">Download CV</a>
+                <button class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span></span><span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <main>
-        <!-- ========== HERO ========== -->
+    <main id="main">
+        <!-- ═════════ HERO ═════════ -->
         <section id="home" class="hero">
-            <div class="hero-content reveal">
-                <span class="hero-greeting">Hi there, I'm</span>
-                <h1 class="hero-name">Muhammad Mustafa</h1>
-                <div class="typewriter-wrapper">
-                    <span class="typewriter-prefix">I'm a&nbsp;</span>
-                    <span class="typewriter-text" id="typewriter"></span>
-                    <span class="typewriter-cursor">|</span>
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-hi reveal">Hi, I am <span class="accent">Muhammad Mustafa</span></p>
+
+                    <h1 class="hero-title reveal">
+                        <span>Full Stack</span>
+                        <span>Web Developer</span>
+                    </h1>
+
+                    <p class="hero-role reveal mono">
+                        <span class="muted">&gt;</span>
+                        <span id="typewriter" class="typewriter">Full-Stack Developer</span><span class="caret" aria-hidden="true"></span>
+                    </p>
+
+                    <p class="hero-desc reveal">
+                        I build polished, full-stack web applications — interactive front-ends with
+                        React, Next.js &amp; Tailwind, backed by Node.js, Express and MongoDB. Clean
+                        code, interfaces that are pleasant to use.
+                    </p>
+
+                    <div class="hero-actions reveal">
+                        <a href="#contact" class="btn btn-primary">Contact Me</a>
+                        <a href="#projects" class="btn btn-outline">View Projects <i class="fas fa-arrow-right"></i></a>
+                        <a href="assets/Muhammad-Mustafa-CV.pdf" class="btn btn-outline hero-cv" download="Muhammad-Mustafa-CV.pdf"><i class="fas fa-download"></i> Download CV</a>
+                    </div>
+
+                    <ul class="hero-socials reveal" aria-label="Social links">
+                        <li><a href="https://github.com/sonu7t4" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                        <li><a href="https://www.linkedin.com/in/muhammad-mustafa-6b5a98286" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="mailto:sonu7t4@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                    </ul>
                 </div>
-                <p class="hero-desc">I craft polished, full-stack web applications with clean code and intuitive user experiences.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <i class="fas fa-rocket"></i> View Projects
-                    </a>
-                    <a href="#contact" class="btn btn-outline">
-                        <i class="fas fa-paper-plane"></i> Contact Me
-                    </a>
-                </div>
-                <div class="hero-scroll-hint">
-                    <span>Scroll Down</span>
-                    <i class="fas fa-chevron-down"></i>
+
+                <!-- Tilted code window -->
+                <div class="code-stage reveal" aria-hidden="true">
+                    <div class="code-card">
+                        <div class="window-bar">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="window-title mono">portfolio / about-me.js</span>
+                        </div>
+<pre class="code mono"><code><span class="tk-k">const</span> <span class="tk-v">developer</span> = {
+  name: <span class="tk-s">"Muhammad Mustafa"</span>,
+  role: <span class="tk-s">"Full-Stack Developer"</span>,
+  frontend: [<span class="tk-s">"React"</span>, <span class="tk-s">"Next.js"</span>, <span class="tk-s">"Tailwind"</span>],
+  backend: [<span class="tk-s">"Node.js"</span>, <span class="tk-s">"Express"</span>, <span class="tk-s">"MongoDB"</span>],
+  realtime: <span class="tk-s">"Socket.io"</span>,
+  tools: [<span class="tk-s">"Git"</span>, <span class="tk-s">"Vite"</span>],
+  cleanCode: <span class="tk-b">true</span>,
+};
+
+<span class="tk-v">developer</span>.<span class="tk-f">build</span>(<span class="tk-s">"something great"</span>);
+<span class="tk-c">// → ready when you are</span></code></pre>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ========== ABOUT ========== -->
+        <!-- Tech marquee -->
+        <div class="marquee" aria-label="Technologies I work with">
+            <div class="marquee-track">
+                <span>React</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Socket.io</span><span>Tailwind CSS</span><span>JavaScript</span><span>Git</span><span>REST APIs</span>
+                <span aria-hidden="true">React</span><span aria-hidden="true">Next.js</span><span aria-hidden="true">Node.js</span><span aria-hidden="true">Express</span><span aria-hidden="true">MongoDB</span><span aria-hidden="true">Socket.io</span><span aria-hidden="true">Tailwind CSS</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Git</span><span aria-hidden="true">REST APIs</span>
+            </div>
+        </div>
+
+        <!-- ═════════ ABOUT ═════════ -->
         <section id="about" class="section">
-            <h2 class="section-title reveal"><span class="title-accent"></span> About Me</h2>
-            <div class="about-grid">
-                <div class="about-avatar reveal">
-                    <div class="avatar-circle">
-                        <span>MM</span>
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-index mono">01</span>
+                    <h2 class="section-title">About <span class="accent">Me</span></h2>
+                </header>
+
+                <div class="about-grid">
+                    <div class="about-card about-intro reveal">
+                        <div class="avatar" aria-hidden="true">
+                            <span>MM</span>
+                        </div>
+                        <p class="lead">
+                            I'm a full-stack developer who enjoys building <em>complete</em> web applications —
+                            from the first pixel to the last API route.
+                        </p>
+                        <p>
+                            I work across the stack: interactive UIs with React and Tailwind CSS on the front,
+                            Node.js, Express and MongoDB on the back. I care about writing clean code that's easy to maintain and
+                            products that feel good to use.
+                        </p>
+                        <p>
+                            When I'm not coding, I'm exploring new technologies, sharpening my problem-solving
+                            skills, and working on personal projects that push my boundaries.
+                        </p>
                     </div>
-                </div>
-                <div class="about-text reveal">
-                    <p>I'm a full-stack developer who enjoys building complete web applications — from interactive UIs with React and Tailwind CSS to backend APIs with Express. I care about writing clean code that's easy to maintain and pleasant to use.</p>
-                    <p>When I'm not coding, I'm exploring new technologies, sharpening my problem-solving skills, and working on personal projects that push my boundaries.</p>
-                </div>
-                <div class="about-stats reveal">
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="2">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Projects Built</span>
+
+                    <div class="stats">
+                        <div class="about-card stat reveal">
+                            <span class="stat-number"><span class="count" id="project-count" data-target="2">0</span>+</span>
+                            <span class="stat-label">Projects shipped</span>
+                        </div>
+                        <div class="about-card stat reveal">
+                            <span class="stat-number"><span class="count" data-target="10">0</span>+</span>
+                            <span class="stat-label">Technologies</span>
+                        </div>
+                        <div class="about-card stat reveal">
+                            <span class="stat-number"><span class="count" data-target="1">0</span>+</span>
+                            <span class="stat-label">Year of building</span>
+                        </div>
                     </div>
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="10">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Technologies</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="stat-number" data-target="1">0</span><span class="stat-plus">+</span>
-                        <span class="stat-label">Year Learning</span>
+
+                    <div class="about-card values reveal">
+                        <h3 class="card-label mono">How I work</h3>
+                        <ul class="value-list">
+                            <li><i class="fas fa-code"></i><div><strong>Clean code</strong><span>Readable, organised and easy to extend.</span></div></li>
+                            <li><i class="fas fa-mobile-screen"></i><div><strong>Responsive first</strong><span>Looks right on every screen size.</span></div></li>
+                            <li><i class="fas fa-wand-magic-sparkles"></i><div><strong>Detail-oriented UI</strong><span>Small touches that make apps feel polished.</span></div></li>
+                        </ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ========== SKILLS ========== -->
+        <!-- ═════════ SKILLS ═════════ -->
         <section id="skills" class="section">
-            <h2 class="section-title reveal"><span class="title-accent"></span> Technical Skills</h2>
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-index mono">02</span>
+                    <h2 class="section-title">Skills &amp; <span class="accent">Toolkit</span></h2>
+                </header>
 
-            <!-- Frontend -->
-            <div class="skill-category reveal">
-                <h3 class="skill-category-title"><i class="fas fa-palette"></i> Frontend</h3>
-                <div class="skills-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-html5"></i> HTML5</span>
-                            <span class="skill-bar-percent">90%</span>
+                <div class="skills-grid">
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-palette"></i></span>
+                            <div>
+                                <h3>Frontend</h3>
+                                <p>Interfaces people enjoy using</p>
+                            </div>
                         </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="90"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-css3-alt"></i> CSS3</span>
-                            <span class="skill-bar-percent">85%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-js"></i> JavaScript</span>
-                            <span class="skill-bar-percent">80%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-react"></i> React</span>
-                            <span class="skill-bar-percent">75%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="75"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fas fa-wind"></i> Tailwind CSS</span>
-                            <span class="skill-bar-percent">70%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="70"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        <ul class="chips">
+                            <li><i class="fab fa-html5"></i> HTML5</li>
+                            <li><i class="fab fa-css3-alt"></i> CSS3</li>
+                            <li><i class="fab fa-js"></i> JavaScript</li>
+                            <li><i class="fab fa-react"></i> React</li>
+                            <li><i class="fas fa-n"></i> Next.js</li>
+                            <li><i class="fas fa-wind"></i> Tailwind CSS</li>
+                            <li><i class="fas fa-mobile-screen"></i> Responsive Design</li>
+                        </ul>
+                    </article>
 
-            <!-- Backend -->
-            <div class="skill-category reveal">
-                <h3 class="skill-category-title"><i class="fas fa-server"></i> Backend</h3>
-                <div class="skills-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-node-js"></i> Express.js</span>
-                            <span class="skill-bar-percent">65%</span>
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-server"></i></span>
+                            <div>
+                                <h3>Backend</h3>
+                                <p>APIs and data behind the UI</p>
+                            </div>
                         </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="65"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        <ul class="chips">
+                            <li><i class="fab fa-node-js"></i> Node.js</li>
+                            <li><i class="fas fa-server"></i> Express.js</li>
+                            <li><i class="fas fa-leaf"></i> MongoDB</li>
+                            <li><i class="fas fa-bolt-lightning"></i> Socket.io</li>
+                            <li><i class="fas fa-key"></i> JWT Auth</li>
+                            <li><i class="fas fa-plug"></i> REST APIs</li>
+                            <li><i class="fas fa-arrows-rotate"></i> Async / Await</li>
+                            <li><i class="fas fa-cloud-arrow-down"></i> Fetch API</li>
+                        </ul>
+                    </article>
 
-            <!-- Tools -->
-            <div class="skill-category reveal">
-                <h3 class="skill-category-title"><i class="fas fa-wrench"></i> Tools & Workflow</h3>
-                <div class="skills-bars">
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fab fa-git-alt"></i> Git & GitHub</span>
-                            <span class="skill-bar-percent">80%</span>
+                    <article class="skill-card reveal">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-screwdriver-wrench"></i></span>
+                            <div>
+                                <h3>Tools &amp; workflow</h3>
+                                <p>How the work gets shipped</p>
+                            </div>
                         </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="80"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
-                            <span class="skill-bar-percent">85%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="85"></div>
-                        </div>
-                    </div>
-                    <div class="skill-bar-item">
-                        <div class="skill-bar-header">
-                            <span class="skill-bar-name"><i class="fas fa-bolt"></i> Vite</span>
-                            <span class="skill-bar-percent">70%</span>
-                        </div>
-                        <div class="skill-bar-track">
-                            <div class="skill-bar-fill" data-width="70"></div>
-                        </div>
-                    </div>
+                        <ul class="chips">
+                            <li><i class="fab fa-git-alt"></i> Git</li>
+                            <li><i class="fab fa-github"></i> GitHub</li>
+                            <li><i class="fas fa-bolt"></i> Vite</li>
+                            <li><i class="fas fa-database"></i> Local Storage</li>
+                            <li><i class="fas fa-rocket"></i> Vercel / GitHub Pages</li>
+                        </ul>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <!-- ========== PROJECTS ========== -->
+        <!-- ═════════ PROJECTS ═════════ -->
         <section id="projects" class="section">
-            <h2 class="section-title reveal"><span class="title-accent"></span> Featured Projects</h2>
-            <div class="projects-grid">
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-index mono">03</span>
+                    <h2 class="section-title">Selected <span class="accent">Projects</span></h2>
+                    <p class="section-sub">A few things I've designed, built and shipped.</p>
+                </header>
 
-                <!-- Project 1 — React To-Do -->
-                <div class="project-card reveal">
-                    <div class="project-card-image project-gradient-blue">
-                        <i class="fas fa-tasks project-icon"></i>
-                        <div class="project-card-overlay">
-                            <a href="https://react-project-virid-three.vercel.app" target="_blank" class="overlay-btn" aria-label="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/sonu7t4/React-Project" target="_blank" class="overlay-btn" aria-label="GitHub Repository">
-                                <i class="fab fa-github"></i>
-                            </a>
+                <div class="projects-grid">
+
+                    <!-- ───── Project 01 — LoopChat ───── -->
+                    <article class="project reveal">
+                        <div class="project-visual visual-chat">
+                            <div class="mock-window shot">
+                                <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-url mono">chat-app-frontendd-rho.vercel.app</span></div>
+                                <img src="assets/projects/loopchat.webp" alt="LoopChat welcome screen with log in and create account buttons" width="1120" height="700" loading="lazy" decoding="async">
+                            </div>
                         </div>
-                    </div>
-                    <div class="project-card-body">
-                        <h3>React To-Do App</h3>
-                        <p>A responsive To-Do List built with React featuring add, edit, delete, task filtering, dark/light mode, duplicate prevention, and local storage persistence.</p>
-                        <div class="tech-tags">
-                            <span>React.js</span>
-                            <span>Vite</span>
-                            <span>CSS</span>
-                            <span>Local Storage</span>
+                        <div class="project-body">
+                            <div class="project-meta mono"><span>01</span><span>Full-Stack · Real-time</span></div>
+                            <h3>LoopChat</h3>
+                            <p>A real-time messaging app: users sign up, chat one-on-one, edit and delete their messages, and share images and videos. Built with a Next.js front-end and a Node.js + Express API using Socket.io, MongoDB and JWT auth.</p>
+                            <ul class="tags">
+                                <li>Next.js</li><li>Node.js</li><li>Express</li><li>Socket.io</li><li>MongoDB</li><li>JWT</li><li>Multer</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://chat-app-frontendd-rho.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/sonu7t4/chat-app-frontend" target="_blank" rel="noopener" class="link-arrow">Frontend <i class="fab fa-github"></i></a>
+                                <a href="https://github.com/sonu7t4/chat-app-backend" target="_blank" rel="noopener" class="link-arrow">Backend <i class="fab fa-github"></i></a>
+                                <a href="https://api.chatappbackend.live/" target="_blank" rel="noopener" class="link-arrow">API <i class="fas fa-server"></i></a>
+                            </div>
                         </div>
-                        <div class="project-links">
-                            <a href="https://react-project-virid-three.vercel.app" target="_blank" class="btn btn-sm btn-primary">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/sonu7t4/React-Project" target="_blank" class="btn btn-sm btn-outline">
-                                <i class="fab fa-github"></i> Source
-                            </a>
+                    </article>
+
+                    <!-- ───── Project 02 — Notes App ───── -->
+                    <article class="project reveal">
+                        <div class="project-visual visual-notes">
+                            <div class="mock-window shot">
+                                <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-url mono">notes-app-frontennd.vercel.app</span></div>
+                                <img src="assets/projects/notes.webp" alt="Notes App login screen" width="1120" height="700" loading="lazy" decoding="async">
+                            </div>
                         </div>
-                    </div>
+                        <div class="project-body">
+                            <div class="project-meta mono"><span>02</span><span>Full-Stack · MERN</span></div>
+                            <h3>Notes App</h3>
+                            <p>A full-stack notes app: users register and log in securely (JWT + hashed passwords), then create, edit and delete their notes, all saved to the database. React + Tailwind front-end talking to a Node.js, Express and MongoDB API.</p>
+                            <ul class="tags">
+                                <li>React</li><li>Tailwind</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>JWT</li><li>REST API</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://notes-app-frontennd.vercel.app/" target="_blank" rel="noopener" class="link-arrow">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/sonu7t4/notes-app-frontennd" target="_blank" rel="noopener" class="link-arrow">Frontend <i class="fab fa-github"></i></a>
+                                <a href="https://github.com/sonu7t4/notes-app-backend" target="_blank" rel="noopener" class="link-arrow">Backend <i class="fab fa-github"></i></a>
+                                <a href="https://notes-app-backend-five-inky.vercel.app/" target="_blank" rel="noopener" class="link-arrow">API <i class="fas fa-server"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ───── Project 03 — React To-Do ───── -->
+                    <article class="project reveal">
+                        <div class="project-visual visual-todo">
+                            <div class="mock-window shot">
+                                <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-url mono">react-project-virid-three.vercel.app</span></div>
+                                <img src="assets/projects/todo.webp" alt="React To-Do app with a task list, filters and edit and delete buttons" width="1120" height="700" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono"><span>03</span><span>React · Frontend</span></div>
+                            <h3>React To-Do App</h3>
+                            <p>A responsive to-do list with add, edit and delete, task filtering, dark/light mode, duplicate prevention and local-storage persistence.</p>
+                            <ul class="tags">
+                                <li>React.js</li><li>Vite</li><li>CSS</li><li>Local Storage</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://react-project-virid-three.vercel.app" target="_blank" rel="noopener" class="link-arrow">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/sonu7t4/React-Project" target="_blank" rel="noopener" class="link-arrow">Source <i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ───── Project 04 — Weather App ───── -->
+                    <article class="project reveal">
+                        <div class="project-visual visual-weather">
+                            <div class="mock-window shot">
+                                <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="window-url mono">weatherapp.me</span></div>
+                                <img src="assets/projects/weather.webp" alt="Weather App showing current weather for Nassau over a sunset photo" width="1120" height="700" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <div class="project-meta mono"><span>04</span><span>JavaScript · APIs</span></div>
+                            <h3>Weather App</h3>
+                            <p>A dynamic weather app built on the OpenWeather &amp; REST Countries APIs — country selection, real-time data, dynamic backgrounds and local-storage caching.</p>
+                            <ul class="tags">
+                                <li>JavaScript</li><li>OpenWeather API</li><li>Async/Await</li><li>Fetch API</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://weatherapp.me/" target="_blank" rel="noopener" class="link-arrow">Live demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://github.com/sonu7t4/Weather" target="_blank" rel="noopener" class="link-arrow">Source <i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                    </article>
+
                 </div>
-
-                <!-- Project 2 — Weather App -->
-                <div class="project-card reveal">
-                    <div class="project-card-image project-gradient-red">
-                        <i class="fas fa-cloud-sun-rain project-icon"></i>
-                        <div class="project-card-overlay">
-                            <a href="https://sonu7t4.github.io/Weather/" target="_blank" class="overlay-btn" aria-label="Live Demo">
-                                <i class="fas fa-external-link-alt"></i>
-                            </a>
-                            <a href="https://github.com/sonu7t4/Weather" target="_blank" class="overlay-btn" aria-label="GitHub Repository">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="project-card-body">
-                        <h3>Weather App</h3>
-                        <p>A dynamic weather application using OpenWeather & REST Countries APIs. Features country selection, real-time data, dynamic backgrounds, and local storage caching.</p>
-                        <div class="tech-tags">
-                            <span>JavaScript</span>
-                            <span>OpenWeather API</span>
-                            <span>Async/Await</span>
-                            <span>Fetch API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://sonu7t4.github.io/Weather/" target="_blank" class="btn btn-sm btn-primary">
-                                <i class="fas fa-external-link-alt"></i> Live Demo
-                            </a>
-                            <a href="https://github.com/sonu7t4/Weather" target="_blank" class="btn btn-sm btn-outline">
-                                <i class="fab fa-github"></i> Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
             </div>
         </section>
 
-        <!-- ========== CONTACT ========== -->
+        <!-- ═════════ CONTACT ═════════ -->
         <section id="contact" class="section">
-            <h2 class="section-title reveal"><span class="title-accent"></span> Get In Touch</h2>
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <h3>Let's Build Something Together</h3>
-                    <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
-                    <div class="contact-details">
-                        <div class="contact-detail-item">
-                            <div class="contact-icon-wrap"><i class="fas fa-envelope"></i></div>
-                            <div>
-                                <span class="contact-detail-label">Email</span>
-                                <a href="mailto:sonu7t4@gmail.com">sonu7t4@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="contact-detail-item">
-                            <div class="contact-icon-wrap"><i class="fab fa-linkedin-in"></i></div>
-                            <div>
-                                <span class="contact-detail-label">LinkedIn</span>
-                                <a href="https://www.linkedin.com/in/muhammad-mustafa-6b5a98286" target="_blank">Muhammad Mustafa</a>
-                            </div>
-                        </div>
-                        <div class="contact-detail-item">
-                            <div class="contact-icon-wrap"><i class="fab fa-github"></i></div>
-                            <div>
-                                <span class="contact-detail-label">GitHub</span>
-                                <a href="https://github.com/sonu7t4" target="_blank">sonu7t4</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="container">
+                <header class="section-head reveal">
+                    <span class="section-index mono">04</span>
+                    <h2 class="section-title">Let's build <span class="accent">something</span></h2>
+                </header>
 
-                <div class="contact-form-wrap reveal">
-                    <form id="contact-form" action="#" method="get">
-                        <div class="form-group">
-                            <input type="text" id="contact-name" name="name" required placeholder=" ">
-                            <label for="contact-name">Your Name</label>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <p class="lead">
+                            I'm always open to discussing new projects, creative ideas, or opportunities
+                            to be part of your vision.
+                        </p>
+
+                        <div class="email-box">
+                            <span class="card-label mono">Email me</span>
+                            <div class="email-row">
+                                <a href="mailto:sonu7t4@gmail.com" class="email-link">sonu7t4@gmail.com</a>
+                                <button class="icon-btn" id="copy-email" data-email="sonu7t4@gmail.com" aria-label="Copy email address">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <input type="email" id="contact-email" name="email" required placeholder=" ">
-                            <label for="contact-email">Your Email</label>
+
+                        <ul class="contact-links">
+                            <li>
+                                <a href="https://www.linkedin.com/in/muhammad-mustafa-6b5a98286" target="_blank" rel="noopener">
+                                    <i class="fab fa-linkedin-in"></i>
+                                    <span><small class="mono">LinkedIn</small>Muhammad Mustafa</span>
+                                    <i class="fas fa-arrow-right arrow"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/sonu7t4" target="_blank" rel="noopener">
+                                    <i class="fab fa-github"></i>
+                                    <span><small class="mono">GitHub</small>sonu7t4</span>
+                                    <i class="fas fa-arrow-right arrow"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <form class="contact-form reveal" id="contact-form" novalidate>
+                        <div class="field">
+                            <label for="contact-name">Your name</label>
+                            <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Jane Doe">
                         </div>
-                        <div class="form-group">
-                            <textarea id="contact-message" name="message" rows="5" required placeholder=" "></textarea>
-                            <label for="contact-message">Your Message</label>
+                        <div class="field">
+                            <label for="contact-email">Your email</label>
+                            <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="jane@company.com">
                         </div>
-                        <button type="submit" class="btn btn-primary btn-submit">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
+                        <div class="field">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" name="message" rows="5" required placeholder="Tell me about your project…"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            Send message <i class="fas fa-paper-plane"></i>
                         </button>
+                        <p class="form-note" id="form-note" role="status" aria-live="polite">Opens your email app with the message ready to send.</p>
                     </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ========== FOOTER ========== -->
-    <footer id="footer">
-        <div class="footer-content">
-            <div class="footer-socials">
-                <a href="https://github.com/sonu7t4" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/muhammad-mustafa-6b5a98286" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="mailto:sonu7t4@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+    <!-- ═════════ FOOTER ═════════ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-row">
+                <p class="muted">&copy; <span id="year">2026</span> · Designed &amp; built by Muhammad Mustafa</p>
+                <ul class="hero-socials">
+                    <li><a href="https://github.com/sonu7t4" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+                    <li><a href="https://www.linkedin.com/in/muhammad-mustafa-6b5a98286" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+                    <li><a href="mailto:sonu7t4@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+                </ul>
             </div>
-            <p class="footer-text">Designed & Built by <strong>Muhammad Mustafa</strong></p>
-            <p class="footer-copy">&copy; 2026 All Rights Reserved.</p>
         </div>
     </footer>
 
-    <!-- Back to Top Button -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <button class="back-to-top icon-btn" id="back-to-top" aria-label="Back to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <!-- ========== SCRIPTS ========== -->
-    <script>
-    (function () {
-        'use strict';
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        // ── Particle Background ──
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        const PARTICLE_COUNT = 60;
-        const CONNECTION_DISTANCE = 120;
-        let mouse = { x: null, y: null };
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        document.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-        document.addEventListener('mouseleave', () => {
-            mouse.x = null;
-            mouse.y = null;
-        });
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.radius = Math.random() * 2 + 1;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-                // Mouse repulsion
-                if (mouse.x !== null) {
-                    const dx = this.x - mouse.x;
-                    const dy = this.y - mouse.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 100) {
-                        this.x += dx * 0.02;
-                        this.y += dy * 0.02;
-                    }
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(100, 200, 255, 0.5)';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < PARTICLE_COUNT; i++) {
-                particles.push(new Particle());
-            }
-        }
-
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, i) => {
-                p.update();
-                p.draw();
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = p.x - particles[j].x;
-                    const dy = p.y - particles[j].y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < CONNECTION_DISTANCE) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(100, 200, 255, ${1 - dist / CONNECTION_DISTANCE})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
-                }
-            });
-            requestAnimationFrame(animateParticles);
-        }
-        initParticles();
-        animateParticles();
-
-        // ── Typewriter Effect ──
-        const typewriterEl = document.getElementById('typewriter');
-        const roles = ['Full-Stack Developer', 'React Developer', 'UI Enthusiast', 'Problem Solver'];
-        let roleIndex = 0, charIndex = 0, isDeleting = false;
-
-        function typewrite() {
-            const current = roles[roleIndex];
-            if (isDeleting) {
-                typewriterEl.textContent = current.substring(0, charIndex--);
-            } else {
-                typewriterEl.textContent = current.substring(0, charIndex++);
-            }
-
-            let speed = isDeleting ? 40 : 80;
-
-            if (!isDeleting && charIndex === current.length + 1) {
-                speed = 2000; // Pause at end
-                isDeleting = true;
-            } else if (isDeleting && charIndex < 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                speed = 400;
-            }
-            setTimeout(typewrite, speed);
-        }
-        typewrite();
-
-        // ── Hamburger Menu ──
-        const hamburger = document.getElementById('hamburger');
-        const navMenu = document.getElementById('nav-menu');
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
-        });
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // ── Scroll Spy & Header Shadow ──
-        const header = document.getElementById('header');
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-link');
-
-        function onScroll() {
-            const scrollY = window.scrollY;
-
-            // Header shadow
-            header.classList.toggle('scrolled', scrollY > 50);
-
-            // Active section
-            sections.forEach(section => {
-                const top = section.offsetTop - 120;
-                const bottom = top + section.offsetHeight;
-                const id = section.getAttribute('id');
-                if (scrollY >= top && scrollY < bottom) {
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    const active = document.querySelector(`.nav-link[href="#${id}"]`);
-                    if (active) active.classList.add('active');
-                }
-            });
-
-            // Back to top button
-            const btn = document.getElementById('back-to-top');
-            btn.classList.toggle('visible', scrollY > 500);
-        }
-        window.addEventListener('scroll', onScroll);
-
-        // ── Back to Top ──
-        document.getElementById('back-to-top').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // ── Scroll Reveal (Intersection Observer) ──
-        const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
-        revealElements.forEach(el => revealObserver.observe(el));
-
-        // ── Skill Bar Animation ──
-        const skillBars = document.querySelectorAll('.skill-bar-fill');
-        const barObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const width = entry.target.getAttribute('data-width');
-                    entry.target.style.width = width + '%';
-                    barObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        skillBars.forEach(bar => barObserver.observe(bar));
-
-        // ── Stat Counter Animation ──
-        const statNumbers = document.querySelectorAll('.stat-number');
-        const statObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = +entry.target.getAttribute('data-target');
-                    let current = 0;
-                    const increment = Math.max(1, Math.floor(target / 30));
-                    const timer = setInterval(() => {
-                        current += increment;
-                        if (current >= target) {
-                            current = target;
-                            clearInterval(timer);
-                        }
-                        entry.target.textContent = current;
-                    }, 50);
-                    statObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        statNumbers.forEach(el => statObserver.observe(el));
-
-        // ── Smooth Scroll ──
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-    })();
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
