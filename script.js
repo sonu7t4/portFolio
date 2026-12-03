@@ -116,10 +116,25 @@
     }
 
     /* ── Stat counters ── */
-    // "Projects shipped" counts real (non-placeholder) project cards automatically.
-    const projectCount = $('#project-count');
-    if (projectCount) {
-        projectCount.dataset.target = $$('.project:not(.is-placeholder)').length;
+    // All three stats are computed from the page itself, so they never go stale:
+    //  - Projects shipped  → number of project cards (skips any with .is-placeholder)
+    //  - Technologies      → unique skills listed in the Skills section
+    //  - Years of building → full years since data-since on #years-count (edit that date in index.html)
+    const setTarget = (id, value) => { const el = $(id); if (el) el.dataset.target = value; };
+    setTarget('#project-count', $$('.project:not(.is-placeholder)').length);
+    setTarget('#tech-count', new Set($$('#skills .chips li').map(li => li.textContent.trim().toLowerCase())).size);
+    const yearsEl = $('#years-count');
+    if (yearsEl) {
+        const since = new Date(yearsEl.dataset.since);
+        if (!isNaN(since)) {
+            const now = new Date();
+            let years = now.getFullYear() - since.getFullYear();
+            if (now < new Date(now.getFullYear(), since.getMonth(), since.getDate())) years--;
+            years = Math.max(1, years);
+            setTarget('#years-count', years);
+            const label = yearsEl.closest('.stat').querySelector('.stat-label');
+            if (label) label.textContent = years >= 2 ? 'Years of building' : 'Year of building';
+        }
     }
     const counters = $$('.count');
     const countObs = new IntersectionObserver(entries => {
